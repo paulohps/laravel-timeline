@@ -1,0 +1,57 @@
+{
+    "name": "paulohps/laravel-timeline",
+    "description": "A causer-agnostic activity timeline for Laravel: base event class, Livewire UI and fully customizable CSS.",
+    "keywords": ["laravel", "timeline", "activity", "livewire", "audit"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Paulo Scheuermann",
+            "email": "paetzold44@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "livewire/livewire": "^3.6|^4.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Paulohps\\Timeline\\": "src/",
+            "Paulohps\\Timeline\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Paulohps\\Timeline\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test:coverage": "pest --coverage --min=100"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Paulohps\\Timeline\\TimelineServiceProvider"
+            ],
+            "aliases": {
+                "Timeline": "Paulohps\\Timeline\\Facades\\Timeline"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,310 @@
+/*
+ * Default stylesheet for paulohps/laravel-timeline.
+ *
+ * Publish it with `php artisan vendor:publish --tag=timeline-assets` and load
+ * it, or skip it entirely and style the `lt-*` classes yourself. Every color
+ * and size funnels through the custom properties below, so most visual
+ * customization is overriding variables on `.lt-timeline`.
+ */
+
+.lt-timeline {
+    /* Palette */
+    --lt-text: #27272a;
+    --lt-text-muted: #a1a1aa;
+    --lt-surface: #f4f4f5;
+    --lt-surface-hover: #e4e4e7;
+    --lt-line: #e4e4e7;
+    --lt-accent: #0d9488;
+    --lt-accent-contrast: #ffffff;
+
+    /* Marker palette (background / foreground per color token) */
+    --lt-marker-default-bg: #f4f4f5;
+    --lt-marker-default-fg: #71717a;
+    --lt-marker-primary-bg: #dbeafe;
+    --lt-marker-primary-fg: #2563eb;
+    --lt-marker-success-bg: #ccfbf1;
+    --lt-marker-success-fg: #0d9488;
+    --lt-marker-info-bg: #e0f2fe;
+    --lt-marker-info-fg: #0284c7;
+    --lt-marker-warning-bg: #fef3c7;
+    --lt-marker-warning-fg: #d97706;
+    --lt-marker-danger-bg: #fee2e2;
+    --lt-marker-danger-fg: #dc2626;
+
+    /* Sizing */
+    --lt-marker-size: 1.75rem;
+    --lt-font-size: 0.875rem;
+    --lt-font-size-sm: 0.75rem;
+
+    color: var(--lt-text);
+    font-size: var(--lt-font-size);
+}
+
+/* Filter chips ----------------------------------------------------------- */
+
+.lt-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.lt-filter {
+    border: 0;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--lt-font-size-sm);
+    font-weight: 500;
+    background: var(--lt-surface);
+    color: var(--lt-text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.lt-filter:hover {
+    background: var(--lt-surface-hover);
+    color: var(--lt-text);
+}
+
+.lt-filter--active {
+    background: var(--lt-accent);
+    color: var(--lt-accent-contrast);
+}
+
+.lt-filter--active:hover {
+    background: var(--lt-accent);
+    color: var(--lt-accent-contrast);
+}
+
+/* Day separators --------------------------------------------------------- */
+
+.lt-day {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0.25rem;
+}
+
+.lt-day:first-child {
+    margin-top: 0;
+}
+
+.lt-day__label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--lt-text-muted);
+}
+
+.lt-day__line {
+    flex: 1;
+    height: 1px;
+    background: var(--lt-line);
+}
+
+.lt-day__count {
+    font-size: 0.6875rem;
+    color: var(--lt-text-muted);
+}
+
+/* Entries ---------------------------------------------------------------- */
+
+.lt-entry {
+    position: relative;
+}
+
+.lt-entry__connector {
+    position: absolute;
+    left: calc(var(--lt-marker-size) / 2);
+    top: calc(var(--lt-marker-size) + 0.625rem);
+    bottom: -0.625rem;
+    width: 1px;
+    transform: translateX(-50%);
+    background: var(--lt-line);
+}
+
+.lt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.lt-item__marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--lt-marker-size);
+    height: var(--lt-marker-size);
+    margin-top: 0.125rem;
+    border-radius: 9999px;
+    font-size: var(--lt-font-size-sm);
+    background: var(--lt-marker-default-bg);
+    color: var(--lt-marker-default-fg);
+}
+
+.lt-item__marker svg {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.lt-item__marker--primary {
+    background: var(--lt-marker-primary-bg);
+    color: var(--lt-marker-primary-fg);
+}
+
+.lt-item__marker--success {
+    background: var(--lt-marker-success-bg);
+    color: var(--lt-marker-success-fg);
+}
+
+.lt-item__marker--info {
+    background: var(--lt-marker-info-bg);
+    color: var(--lt-marker-info-fg);
+}
+
+.lt-item__marker--warning {
+    background: var(--lt-marker-warning-bg);
+    color: var(--lt-marker-warning-fg);
+}
+
+.lt-item__marker--danger {
+    background: var(--lt-marker-danger-bg);
+    color: var(--lt-marker-danger-fg);
+}
+
+.lt-item__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.lt-item__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.lt-item__title {
+    font-weight: 500;
+}
+
+.lt-item__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+}
+
+.lt-item__time {
+    font-size: var(--lt-font-size-sm);
+    color: var(--lt-text-muted);
+}
+
+.lt-item__detail {
+    margin-top: 0.125rem;
+    font-size: var(--lt-font-size-sm);
+    color: var(--lt-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Per-item navigation dropdown (plain <details>, no JS required) --------- */
+
+.lt-item__nav {
+    position: relative;
+}
+
+.lt-item__nav-toggle {
+    list-style: none;
+    cursor: pointer;
+    padding: 0 0.375rem;
+    border-radius: 0.375rem;
+    color: var(--lt-text-muted);
+    user-select: none;
+}
+
+.lt-item__nav-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.lt-item__nav-toggle:hover {
+    background: var(--lt-surface);
+}
+
+.lt-item__nav-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+    min-width: 12rem;
+    padding: 0.25rem;
+    border: 1px solid var(--lt-line);
+    border-radius: 0.5rem;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+
+.lt-item__nav-link {
+    display: block;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.375rem;
+    font-size: var(--lt-font-size-sm);
+    color: var(--lt-text);
+    text-decoration: none;
+}
+
+.lt-item__nav-link:hover {
+    background: var(--lt-surface);
+}
+
+/* Empty state & footer ---------------------------------------------------- */
+
+.lt-empty {
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--lt-text-muted);
+}
+
+.lt-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--lt-line);
+}
+
+.lt-footer__info {
+    font-size: var(--lt-font-size-sm);
+    color: var(--lt-text-muted);
+}
+
+.lt-pagination {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.lt-pagination__button {
+    border: 1px solid var(--lt-line);
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--lt-font-size-sm);
+    background: transparent;
+    color: var(--lt-text);
+    cursor: pointer;
+}
+
+.lt-pagination__button:hover:not(:disabled) {
+    background: var(--lt-surface);
+}
+
+.lt-pagination__button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}

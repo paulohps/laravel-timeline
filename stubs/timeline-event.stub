@@ -1,0 +1,13 @@
+<?php
+
+namespace {{ namespace }};
+
+use Paulohps\Timeline\Events\TimelineEvent;
+
+class {{ class }} extends TimelineEvent
+{
+    public function label(): string
+    {
+        return __('{{ label }}');
+    }
+}
