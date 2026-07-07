@@ -1,5 +1,8 @@
 # Laravel Timeline
 
+[![Tests](https://github.com/paulohps/laravel-timeline/actions/workflows/tests.yml/badge.svg)](https://github.com/paulohps/laravel-timeline/actions/workflows/tests.yml)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/paulohps/laravel-timeline.svg)](https://packagist.org/packages/paulohps/laravel-timeline)
+
 A causer-agnostic activity timeline for Laravel. It gives you:
 
 - A **polymorphic `causer`** instead of a hardcoded `user_id`, so *any* model — a `User`, a `Team`, an `Order` — can own a timeline.
